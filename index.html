@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grafiko Labs — a one-stop digital laboratory</title>
+  <meta name="description" content="Grafiko Labs is a one-stop digital laboratory: brand identity, 3D & CGI, social & commerce, motion and websites for brands from streetwear labels to conglomerates." />
+  <meta property="og:title" content="Grafiko Labs — a one-stop digital laboratory" />
+  <meta property="og:description" content="Identity, 3D, content, motion and web — mixed, tested and shipped under one roof." />
+  <meta name="theme-color" content="#070909" />
+  <link rel="icon" href="brand/mark.svg" />
+  <script type="module" crossorigin src="/site/assets/main-iyx0Zlxw.js"></script>
+  <link rel="modulepreload" crossorigin href="/site/assets/media-CVMEGm1H.js">
+  <link rel="stylesheet" crossorigin href="/site/assets/media-DqW3-TaY.css">
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__flask"><span class="loader__liquid" id="loaderLiquid"></span></div>
+    <p class="mono loader__label"><span id="loaderText">Calibrating instruments</span> <span id="loaderPct">00</span>%</p>
+  </div>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top" aria-label="Grafiko Labs home">
+      <img src="brand/mark.svg" alt="" width="28" height="28" />
+      <span>grafiko<b>labs</b></span>
+    </a>
+    <p class="mono nav__exp" aria-live="polite"><span id="navCode">EXP 00</span> <span class="nav__rule"></span> <span id="navVerb">Observe</span></p>
+    <nav class="nav__links mono">
+      <a href="#work">Work</a>
+      <a href="#archive">Archive</a>
+      <a class="nav__cta" href="#contact">Start an experiment</a>
+    </nav>
+  </header>
+
+  <aside class="instrument mono" aria-hidden="true">
+    <div class="instrument__row"><span>Specimen</span><b>GL—001</b></div>
+    <div class="instrument__row"><span>Phase</span><b id="rPhase">Liquid chrome</b></div>
+    <div class="instrument__row"><span>Temp</span><b><span id="rTemp">21</span>°C</b></div>
+    <div class="instrument__row"><span>Pressure</span><b><span id="rPressure">1.00</span> atm</b></div>
+    <div class="instrument__row"><span>Reactivity</span><b class="instrument__bar"><i id="rReact"></i></b></div>
+  </aside>
+
+  <div class="tube" aria-hidden="true"><i id="tubeFill"></i><span class="mono" id="tubeLabel">00</span></div>
+
+  <main id="top">
+    <section class="lab" id="lab">
+      <div class="lab__stage">
+        <div class="panel panel--hero" data-at="0">
+          <p class="mono kicker line" style="--k:1">A one-stop digital laboratory</p>
+          <h1 class="hero__title">
+            <span class="line" style="--k:1.4">Ideas go in raw.</span>
+            <span class="line" style="--k:2"><em>Brands</em> come out reacting.</span>
+          </h1>
+          <p class="hero__sub line" style="--k:2.6">Identity, 3D, content, motion and web — mixed, tested and shipped under one roof, for brands from streetwear labels to conglomerates.</p>
+          <p class="mono hero__cue"><span class="cue__dot"></span>Scroll to begin the experiment</p>
+        </div>
+        <!-- experiment panels are rendered from src/data.js -->
+      </div>
+    </section>
+
+    <section class="clients" id="clients">
+      <div class="section-head">
+        <p class="mono kicker">Test subjects</p>
+        <h2>Tested on brands<br />that <em>can't afford</em> to be boring.</h2>
+      </div>
+      <div class="marquee" id="marquee"></div>
+      <ul class="industries mono" id="industries"></ul>
+    </section>
+
+    <section class="cases" id="work">
+      <div class="cases__pin">
+        <div class="section-head cases__head">
+          <p class="mono kicker">Selected experiments <span id="caseCount"></span></p>
+          <h2>Results,<br /><em>under glass.</em></h2>
+        </div>
+        <div class="cases__track" id="track"></div>
+      </div>
+    </section>
+
+    <section class="archive" id="archive">
+      <div class="section-head archive__head">
+        <p class="mono kicker">The archive</p>
+        <h2>Every specimen<br /><em>on file.</em></h2>
+      </div>
+      <div class="archive__filters mono" id="filters" role="tablist" aria-label="Filter the archive"></div>
+      <div class="archive__legend mono" aria-hidden="true">
+        <span>No.</span><span>Client</span><span>Industry</span><span>Disciplines</span><span>Exp</span><span>Items</span>
+      </div>
+      <ol class="archive__list" id="archiveList"></ol>
+      <button class="archive__more mono" id="archiveMore" hidden></button>
+    </section>
+
+    <footer class="contact" id="contact">
+      <p class="mono kicker">Next experiment</p>
+      <a class="contact__big" id="mailto" href="#"><span>Start an</span> <em>experiment</em><i class="contact__arrow">↗</i></a>
+      <div class="contact__grid mono" id="contactGrid"></div>
+      <div class="contact__foot mono"><span>© Grafiko Labs</span><span>Made in the lab, with three.js</span></div>
+    </footer>
+  </main>
+
+  <div class="archive__preview" aria-hidden="true"></div>
+  <aside class="drawer" id="drawer" hidden aria-label="Project quick look">
+    <div class="drawer__scrim"></div>
+    <div class="drawer__panel" data-lenis-prevent>
+      <button class="drawer__close mono" data-cursor="Close">Close ✕</button>
+      <div class="drawer__body"></div>
+    </div>
+  </aside>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__label mono" id="cursorLabel"></span></div>
+
+  <noscript><p class="noscript">Grafiko Labs — a one-stop digital laboratory. Write to grafikolabs@gmail.com</p></noscript>
+</body>
+</html>
