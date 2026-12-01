@@ -9,9 +9,9 @@
   <meta property="og:description" content="Identity, 3D, content, motion and web — mixed, tested and shipped under one roof." />
   <meta name="theme-color" content="#070909" />
   <link rel="icon" href="brand/mark.svg" />
-  <script type="module" crossorigin src="/site/assets/main-BB1vRzAx.js"></script>
-  <link rel="modulepreload" crossorigin href="/site/assets/media-CVMEGm1H.js">
-  <link rel="stylesheet" crossorigin href="/site/assets/media-DqW3-TaY.css">
+  <script type="module" crossorigin src="/site/assets/main-DZfBDEHZ.js"></script>
+  <link rel="modulepreload" crossorigin href="/site/assets/contact-DJrwJXsh.js">
+  <link rel="stylesheet" crossorigin href="/site/assets/contact-hs63zHRw.css">
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true">
@@ -30,8 +30,9 @@
     <p class="mono nav__exp" aria-live="polite"><span id="navCode">EXP 00</span> <span class="nav__rule"></span> <span id="navVerb">Observe</span></p>
     <nav class="nav__links mono">
       <a href="#work">Work</a>
+      <a href="#reactions" data-needs="reactions">Reactions</a>
       <a href="#archive">Archive</a>
-      <a class="nav__cta" href="#contact">Start an experiment</a>
+      <a class="nav__cta" href="#contact">Start a project</a>
     </nav>
   </header>
 
@@ -49,12 +50,12 @@
     <section class="lab" id="lab">
       <div class="lab__stage">
         <div class="panel panel--hero" data-at="0">
-          <p class="mono kicker line" style="--k:1">A one-stop digital laboratory</p>
           <h1 class="hero__title">
             <span class="line" style="--k:1.4">Ideas go in raw.</span>
             <span class="line" style="--k:2"><em>Brands</em> come out reacting.</span>
           </h1>
-          <p class="hero__sub line" style="--k:2.6">Identity, 3D, content, motion and web — mixed, tested and shipped under one roof, for brands from streetwear labels to conglomerates.</p>
+          <p class="hero__sub line" style="--k:2.6"><b>A one-stop digital laboratory.</b> Identity, 3D, content, motion and web — mixed, tested and shipped under one roof, for brands from streetwear labels to conglomerates.</p>
+          <p class="hero__actions line" style="--k:3"><a class="hero__btn hero__btn--solid" href="#contact" data-cursor="Let's talk">Start a project</a><a class="hero__btn hero__btn--wa" id="heroWa" target="_blank" rel="noopener" data-cursor="WhatsApp"><i id="heroWaIcon"></i>WhatsApp us</a></p>
           <p class="mono hero__cue"><span class="cue__dot"></span>Scroll to begin the experiment</p>
         </div>
         <!-- experiment panels are rendered from src/data.js -->
@@ -63,27 +64,35 @@
 
     <section class="clients" id="clients">
       <div class="section-head">
-        <p class="mono kicker">Test subjects</p>
         <h2>Tested on brands<br />that <em>can't afford</em> to be boring.</h2>
+        <p class="mono section-head__log" id="clientsLog"></p>
       </div>
       <div class="marquee" id="marquee"></div>
-      <ul class="industries mono" id="industries"></ul>
+      <p class="industries" id="industries"></p>
     </section>
 
     <section class="cases" id="work">
       <div class="cases__pin">
         <div class="section-head cases__head">
-          <p class="mono kicker">Selected experiments <span id="caseCount"></span></p>
           <h2>Results,<br /><em>under glass.</em></h2>
         </div>
         <div class="cases__track" id="track"></div>
+        <p class="mono cases__progress" aria-hidden="true"><span id="caseNow">01</span><i><b id="caseBar"></b></i><span id="caseTotal">08</span><span class="cases__name" id="caseName"></span></p>
+      </div>
+    </section>
+
+    <section class="reactions" id="reactions" hidden aria-label="What clients say">
+      <div class="reactions__pin">
+        <h2 class="reactions__title">Reactions,<br /><em>recorded.</em></h2>
+        <ol class="reactions__index mono" id="reactionsIndex"></ol>
+        <div class="reactions__stage" id="reactionsStage"></div>
       </div>
     </section>
 
     <section class="archive" id="archive">
       <div class="section-head archive__head">
-        <p class="mono kicker">The archive</p>
         <h2>Every specimen<br /><em>on file.</em></h2>
+        <p class="mono section-head__log" id="archiveLog"></p>
       </div>
       <div class="archive__filters mono" id="filters" role="tablist" aria-label="Filter the archive"></div>
       <div class="archive__legend mono" aria-hidden="true">
@@ -94,10 +103,39 @@
     </section>
 
     <footer class="contact" id="contact">
-      <p class="mono kicker">Next experiment</p>
-      <a class="contact__big" id="mailto" href="#"><span>Start an</span> <em>experiment</em><i class="contact__arrow">↗</i></a>
-      <div class="contact__grid mono" id="contactGrid"></div>
-      <div class="contact__foot mono"><span>© Grafiko Labs</span><span>Made in the lab</span></div>
+      <h2 class="contact__big" id="contactTitle" aria-label="Start a project"><span class="contact__w">Start a</span> <em class="contact__w">project</em></h2>
+      <div class="contact__body">
+        <form class="intake" id="intake" novalidate>
+          <fieldset class="intake__needs">
+            <legend>What are we mixing?</legend>
+            <div class="intake__chips" id="needs"></div>
+          </fieldset>
+          <div class="intake__row">
+            <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          </div>
+          <label class="field"><span>WhatsApp or phone <i>optional</i></span><input name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="field"><span>Tell us about the brand and the brief</span><textarea name="message" rows="4" required></textarea></label>
+          <input class="intake__honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="intake__foot">
+            <button class="intake__send" type="submit" data-cursor="Send"><span>Send to the lab</span> <i id="sendIcon"></i></button>
+            <p class="intake__status" id="intakeStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <aside class="lines" aria-label="Talk to us directly">
+          <p class="lines__lede">Rather talk? Every line comes straight to the studio.</p>
+          <a class="line-link line-link--wa" id="lineWa" target="_blank" rel="noopener" data-cursor="WhatsApp"><i></i><span><b>WhatsApp</b><small id="lineWaNum"></small></span></a>
+          <a class="line-link" id="lineMail" data-cursor="Write"><i></i><span><b>Email</b><small id="lineMailAddr"></small></span></a>
+          <a class="line-link" id="lineCall" data-cursor="Call"><i></i><span><b>Call</b><small id="lineCallNum"></small></span></a>
+          <p class="lines__follow mono" id="follow"></p>
+        </aside>
+      </div>
+      <form class="dispatch" id="dispatch" novalidate>
+        <label for="dispatchEmail"><b>The lab dispatch.</b> New work and launches, now and then. No spam.</label>
+        <div class="dispatch__field"><input id="dispatchEmail" name="email" type="email" autocomplete="email" placeholder="you@brand.com" required /><button type="submit">Subscribe</button></div>
+        <p class="dispatch__status" id="dispatchStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="contact__foot mono"><span>© Grafiko Labs</span><a href="#top">Back to the top ↑</a></div>
     </footer>
   </main>
 
